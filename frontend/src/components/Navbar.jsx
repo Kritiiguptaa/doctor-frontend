@@ -17,44 +17,45 @@ const Navbar = () => {
   }
 
   return (
-    <div className='flex items-center justify-between text-sm py-4 mb-5 border-b border-b-[#ADADAD]'>
-      <img onClick={() => navigate('/')} className='w-44 cursor-pointer' src={assets.screenshot} alt="" />
-      <ul className='md:flex items-start gap-5 font-medium hidden'>
+    <div className='flex items-center justify-between py-5 mb-10 bg-white/70 backdrop-blur-xl border-b-2 border-primary-light sticky top-0 z-50 px-6 rounded-b-3xl shadow-lg'>
+      <img onClick={() => navigate('/')} className='w-40 cursor-pointer transition-all hover:scale-110 drop-shadow-md' src={assets.screenshot} alt="" />
+      <ul className='md:flex items-center gap-2 font-semibold hidden'>
         <NavLink to='/' >
-          <li className='py-1'>HOME</li>
-          <hr className='border-none outline-none h-0.5 bg-primary w-3/5 m-auto hidden' />
+          <li className='px-5 py-2 text-text-secondary hover:text-primary hover:bg-primary-light rounded-full transition-all'>HOME</li>
+          <hr className='border-none outline-none h-0.5 bg-gradient-to-r from-primary to-accent w-3/5 m-auto hidden' />
         </NavLink>
         <NavLink to='/doctors' >
-          <li className='py-1'>ALL DOCTORS</li>
-          <hr className='border-none outline-none h-0.5 bg-primary w-3/5 m-auto hidden' />
+          <li className='px-5 py-2 text-text-secondary hover:text-primary hover:bg-primary-light rounded-full transition-all'>DOCTORS</li>
+          <hr className='border-none outline-none h-0.5 bg-gradient-to-r from-primary to-accent w-3/5 m-auto hidden' />
         </NavLink>
         <NavLink to='/about' >
-          <li className='py-1'>ABOUT</li>
-          <hr className='border-none outline-none h-0.5 bg-primary w-3/5 m-auto hidden' />
+          <li className='px-5 py-2 text-text-secondary hover:text-primary hover:bg-primary-light rounded-full transition-all'>ABOUT</li>
+          <hr className='border-none outline-none h-0.5 bg-gradient-to-r from-primary to-accent w-3/5 m-auto hidden' />
         </NavLink>
         <NavLink to='/contact' >
-          <li className='py-1'>CONTACT</li>
-          <hr className='border-none outline-none h-0.5 bg-primary w-3/5 m-auto hidden' />
+          <li className='px-5 py-2 text-text-secondary hover:text-primary hover:bg-primary-light rounded-full transition-all'>CONTACT</li>
+          <hr className='border-none outline-none h-0.5 bg-gradient-to-r from-primary to-accent w-3/5 m-auto hidden' />
         </NavLink>
+        
       </ul>
 
       <div className='flex items-center gap-4 '>
         {
           token && userData
-            ? <div className='flex items-center gap-2 cursor-pointer group relative'>
-              <img className='w-8 rounded-full' src={userData.image} alt="" />
-              <img className='w-2.5' src={assets.dropdown_icon} alt="" />
-              <div className='absolute top-0 right-0 pt-14 text-base font-medium text-gray-600 z-20 hidden group-hover:block'>
-                <div className='min-w-48 bg-gray-50 rounded flex flex-col gap-4 p-4'>
-                  <p onClick={() => navigate('/my-profile')} className='hover:text-black cursor-pointer'>My Profile</p>
-                  <p onClick={() => navigate('/my-appointments')} className='hover:text-black cursor-pointer'>My Appointments</p>
-                  <p onClick={logout} className='hover:text-black cursor-pointer'>Logout</p>
+            ? <div className='flex items-center gap-3 cursor-pointer group relative bg-primary-light px-4 py-2 rounded-full'>
+              <img className='w-10 h-10 rounded-full object-cover ring-2 ring-primary' src={userData.image} alt="" />
+              <img className='w-3' src={assets.dropdown_icon} alt="" />
+              <div className='absolute top-0 right-0 pt-20 text-sm font-medium z-20 hidden group-hover:block animate-scale-in'>
+                <div className='min-w-56 bg-white rounded-3xl shadow-2xl border-2 border-primary-light overflow-hidden'>
+                  <p onClick={() => navigate('/my-profile')} className='px-6 py-4 hover:bg-gradient-to-r hover:from-primary-light hover:to-accent-light cursor-pointer transition-all'>👤 My Profile</p>
+                  <p onClick={() => navigate('/my-appointments')} className='px-6 py-4 hover:bg-gradient-to-r hover:from-primary-light hover:to-accent-light cursor-pointer transition-all'>📅 My Appointments</p>
+                  <p onClick={logout} className='px-6 py-4 hover:bg-red-50 text-red-600 cursor-pointer transition-all border-t-2 border-primary-light'>🚪 Logout</p>
                 </div>
               </div>
             </div>
-            : <button onClick={() => navigate('/login')} className='bg-primary text-white px-8 py-3 rounded-full font-light hidden md:block'>Create account</button>
+            : <button onClick={() => navigate('/login')} className='btn-primary hidden md:block'>Join Now ✨</button>
         }
-        <img onClick={() => setShowMenu(true)} className='w-6 md:hidden' src={assets.menu_icon} alt="" />
+        <img onClick={() => setShowMenu(true)} className='w-7 md:hidden cursor-pointer' src={assets.menu_icon} alt="" />
 
         {/* ---- Mobile Menu ---- */}
         <div className={`md:hidden ${showMenu ? 'fixed w-full' : 'h-0 w-0'} right-0 top-0 bottom-0 z-20 overflow-hidden bg-white transition-all`}>
